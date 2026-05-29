@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower of Hanoi - 3D Learning Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗼 Tower of Hanoi - 3D Learning Game</h1>
+            Developed for Web Design Course (HTML + CSS + JS)
+        </header>
+
+        <main>
+            <!-- Controls Section -->
+            <div class="controls">
+                <div class="control-group">
+                    <label for="diskCount">Disks (3-8):</label>
+                    <input type="range" id="diskCount" min="3" max="8" value="3">
+                    <span id="countDisplay">3</span>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">Moves: <span id="moveCount">0</span></div>
+                    <div class="stat-item">Timer: <span id="timer">00:00</span></div>
+                </div>
+
+                <div class="buttons">
+                    <button id="resetBtn">Reset</button>
+                    <button id="autoSolveBtn">Auto Solve</button>
+                </div>
+            </div>
+
+            <!-- Game Board -->
+            <div class="board">
+                <!-- Peg A -->
+                <div class="peg-column" data-peg="A">
+                    <div class="peg-label">A</div>
+                    <div class="peg-hole"></div>
+                    <div class="peg-pole"></div>
+                    <div class="peg-base"></div>
+                    <div class="disks-container"></div>
+                </div>
+
+                <!-- Peg B -->
+                <div class="peg-column" data-peg="B">
+                    <div class="peg-label">B</div>
+                    <div class="peg-hole"></div>
+                    <div class="peg-pole"></div>
+                    <div class="peg-base"></div>
+                    <div class="disks-container"></div>
+                </div>
+
+                <!-- Peg C -->
+                <div class="peg-column" data-peg="C">
+                    <div class="peg-label">C</div>
+                    <div class="peg-hole"></div>
+                    <div class="peg-pole"></div>
+                    <div class="peg-base"></div>
+                    <div class="disks-container"></div>
+                </div>
+            </div>
+
+            <!-- Victory Modal -->
+            <div id="victoryModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>🎉 Victory! 🎉</h2>
+                    You solved it in <span id="finalMoves">0</span> moves!
+                    Time: <span id="finalTime">00:00</span>
+                    <button id="playAgainBtn">Play Again</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            &copy; 2026 Web Design Course Project
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

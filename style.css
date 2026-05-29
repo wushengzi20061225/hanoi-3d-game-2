@@ -1,0 +1,330 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #50e3c2;
+    --bg-gradient-start: #1a2a6c; /* 深蓝 */
+    --bg-gradient-end: #b21f1f;   /* 暗红 */
+    --text-color: #fff;
+    --peg-color: #8B4513; /* 棕色柱子 */
+    --peg-shadow: rgba(0, 0, 0, 0.5);
+    --disk-colors: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%), 
+                   linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%),
+                   linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%),
+                   linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+/* --- Controls --- */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 25px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+}
+
+#diskCount {
+    width: 150px;
+    cursor: pointer;
+    accent-color: var(--secondary-color);
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    font-size: 1.1rem;
+}
+
+.buttons button {
+    background: var(--secondary-color);
+    color: #1a1a2e;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-left: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.buttons button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- Game Board --- */
+.board {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 400px;
+    padding: 0 20px;
+    margin-bottom: 30px;
+    perspective: 1000px; /* 3D Perspective */
+}
+
+.peg-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 30%;
+    height: 100%;
+    transform-style: preserve-3d; /* For children 3D transforms */
+}
+
+.peg-label {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px black;
+    z-index: 10;
+}
+
+/* Peg Visuals */
+.peg-hole {
+    width: 120px;
+    height: 30px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 50%;
+    position: relative;
+    bottom: 0;
+    z-index: 1;
+}
+
+.peg-pole {
+    width: 15px;
+    height: 300px;
+    background: var(--peg-color);
+    position: absolute;
+    bottom: 15px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 5px 15px var(--peg-shadow);
+    z-index: 2;
+}
+
+.peg-base {
+    width: 180px;
+    height: 25px;
+    background: var(--peg-color);
+    position: absolute;
+    bottom: 0;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--peg-shadow);
+    z-index: 3;
+}
+
+.disks-container {
+    position: absolute;
+    bottom: 25px; /* Above base */
+    width: 100%;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 5;
+    padding-bottom: 10px;
+}
+
+/* --- Disks --- */
+.disk {
+    height: 25px;
+    border-radius: 12px;
+    position: absolute;
+    bottom: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smooth animation */
+    cursor: grab;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    border: 2px solid rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-shadow: 1px 1px 0 white;
+    transform-origin: center bottom; /* For 3D tilt */
+    transform-style: preserve-3d;
+}
+
+.disk:active {
+    cursor: grabbing;
+    opacity: 0.7;
+    transform: scale(1.05) rotateX(10deg); /* Lift effect on grab */
+}
+
+/* --- Modal --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transform: scale(0.8);
+    transition: transform 0.3s;
+    max-width: 90%;
+    width: 400px;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+.modal h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.modal p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.modal button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    background: #fff;
+    color: #764ba2;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.modal button:hover {
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Animations (Keyframes) --- */
+@keyframes moveDisk {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-100px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes victoryPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.victory-animation {
+    animation: victoryPulse 1s infinite;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .stats {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .board {
+        height: 300px;
+    }
+    
+    .peg-pole {
+        height: 220px;
+    }
+    
+    .peg-hole {
+        width: 80px;
+    }
+    
+    .peg-base {
+        width: 120px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
